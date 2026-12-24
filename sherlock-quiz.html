@@ -1,0 +1,301 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1216"><style>html,body{margin:0}</style></head><body><title>Хто ви з Шерлока?</title>
+<meta name="claude:search" content="Інтерактивний тест «Хто ви з Шерлока?» українською. Паперові аркуші справи на столі детектива, за вікном нічний Лондон під дощем. Дев'ять питань із чотирма варіантами, результат із персонажем і запечатаний конверт із листом наприкінці.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Mono&display=swap">
+<style>
+/* Layout: паперові аркуші зліва направо на столі детектива, позаду нічний Лондон з дощем. Один світ, лише темний. */
+:root{
+  --bg:#0a1216;--mist:#a9bcc4;
+  --paper:#e6d9b6;--paper-2:#d6c7a0;--type:#1c1814;--dim:rgba(28,24,20,.7);
+  --red:#9f2228;--blue:#1f2c52;
+  --serif:"Old Standard TT",Georgia,"Times New Roman",serif;
+  --mono:"PT Mono","Courier New",ui-monospace,monospace;
+  --hand:"Marck Script","Segoe Script","Bradley Hand",cursive;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .12 0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--type);font:16px/1.5 var(--mono);min-height:100vh;-webkit-tap-highlight-color:transparent}
+canvas{display:block;position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#rain{z-index:1}#fx{z-index:3}
+main{position:relative;z-index:2;max-width:33rem;margin:0 auto;padding-block:1.5rem 8rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+[tabindex="-1"]{outline:none}
+
+/* аркуш */
+.sheet{position:relative;background:var(--grain),radial-gradient(120% 90% at 25% 10%,#efe3c2,var(--paper) 55%,var(--paper-2));color:var(--type);padding:1.3rem 1.25rem 1.5rem;transform:rotate(var(--tilt,0deg));
+  box-shadow:2px 3px 0 #cbbb92,4px 6px 0 #b9a77d,0 22px 30px -10px rgba(0,0,0,.7),inset 0 0 38px rgba(120,86,30,.22);animation:drop .5s cubic-bezier(.2,.8,.2,1) both}
+.sheet::after{content:"";position:absolute;top:-.65rem;left:1.4rem;width:4.4rem;height:1.35rem;background:rgba(232,226,190,.55);box-shadow:0 1px 2px rgba(0,0,0,.3);transform:rotate(-4deg);pointer-events:none}
+.tilta{--tilt:-.7deg}.tiltb{--tilt:.6deg}
+@keyframes drop{from{opacity:0;transform:translateY(16px) rotate(calc(var(--tilt,0deg) * 3))}}
+.hd{display:flex;justify-content:space-between;gap:1rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding-bottom:.55rem;border-bottom:1px solid rgba(28,24,20,.4);margin-bottom:1.1rem;color:var(--dim)}
+.hd b{color:var(--red);font-weight:400}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,10.5vw,3.3rem);letter-spacing:-.01em}
+h1 em{font-weight:400;font-style:italic}
+h2{font-size:1.6rem;margin-bottom:1rem}
+.lead{margin:1rem 0 0;max-width:32ch}
+
+/* кнопки */
+.btn{font:400 .85rem var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--type);color:#efe3c2;border:0;border-radius:1px;padding:.95rem 1.25rem;min-height:3rem;cursor:pointer;box-shadow:3px 3px 0 var(--red);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--red)}
+.btn.line{background:transparent;color:var(--type);box-shadow:inset 0 0 0 1.5px var(--type)}
+.btn.line:active{box-shadow:inset 0 0 0 1.5px var(--type)}
+.btn:focus-visible,.opt:focus-visible,.seal:focus-visible,.ghost:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.ghost{all:unset;display:block;width:max-content;margin:1.8rem auto 0;padding:.6rem .4rem;color:var(--mist);font:.8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid rgba(169,188,196,.5);cursor:pointer;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+
+/* анкета на початку */
+.form{margin:1.2rem 0 1.6rem}
+.form div{display:flex;align-items:baseline;gap:.8rem;padding:.4rem 0;border-bottom:1px dotted rgba(28,24,20,.45)}
+.form dt{flex:0 0 10.5rem;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.form dd{margin:0;font:1.3rem/1.2 var(--hand);color:var(--blue)}
+
+/* питання */
+.opts{list-style:none;margin:0;padding:0}
+.opt{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.8rem 1fr 1.5rem;align-items:center;gap:.4rem;width:100%;padding:.8rem .15rem;border-bottom:1px dotted rgba(28,24,20,.5);cursor:pointer;font:1rem/1.35 var(--mono);-webkit-tap-highlight-color:transparent}
+.opts li:last-child .opt{border-bottom:0}
+.opt .k{color:var(--red);font-size:.9rem}
+.opt .box{width:1.2rem;height:1.2rem;border:1.5px solid var(--type);position:relative}
+.opt .box svg{position:absolute;left:-.1rem;top:-.35rem;width:1.5rem;height:1.5rem;overflow:visible}
+.opt .box path{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.opt.on .box path{animation:draw .3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.opt.on .t{background:linear-gradient(transparent 58%,rgba(159,34,40,.22) 58%)}
+@media(hover:hover){.opt:hover{background:rgba(28,24,20,.06)}}
+.sheet.lock{pointer-events:none}
+.prog{display:flex;gap:.3rem;margin-top:1.1rem;align-items:center}
+.prog i{flex:1;height:3px;background:rgba(28,24,20,.2)}
+.prog i.d{background:var(--red)}
+.prog span{font-size:.72rem;color:var(--dim);margin-left:.5rem;letter-spacing:.08em}
+
+/* висновок */
+.who{display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;align-items:center;margin-bottom:1rem}
+.ico{width:4.5rem;height:4.5rem;border:1.5px solid var(--type);padding:.55rem}
+.ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lbl{margin:0 0 .3rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.who h1{font-size:clamp(1.9rem,9vw,2.6rem)}
+.txt{font:italic 400 1.2rem/1.45 var(--serif);margin:0 0 1.1rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.3rem}
+.match{margin:0;font-size:.8rem;color:var(--dim);letter-spacing:.05em}
+.match b{color:var(--type);font-weight:400}
+.stamp{font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:3px double var(--red);padding:.3rem .6rem;transform:rotate(-9deg);mix-blend-mode:multiply;opacity:.88;animation:thud .4s .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes thud{from{opacity:0;transform:rotate(-9deg) scale(1.9)}}
+.note{margin:0 0 1rem;font-size:.85rem;color:var(--dim)}
+
+/* конверт */
+.desk{padding-top:clamp(3.5rem,11vh,6.5rem)}
+.env{position:relative;width:min(100%,26rem);aspect-ratio:3/2;margin:0 auto;perspective:1100px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.6))}
+.env>*{position:absolute}
+.env .back{inset:0;background:#bfae80;z-index:0}
+.env .peek{left:6%;right:6%;top:9%;bottom:5%;z-index:1;background:linear-gradient(#f3e9cb,#ecdfba);box-shadow:0 0 0 1px rgba(0,0,0,.08);transition:transform .75s .55s cubic-bezier(.3,.8,.2,1)}
+.env .peek::before{content:"";position:absolute;inset:14% 12% auto;height:30%;background:repeating-linear-gradient(transparent 0 .9rem,rgba(31,44,82,.2) .9rem calc(.9rem + 1.5px))}
+.env .front{inset:0;z-index:2;background:linear-gradient(165deg,#ecdfba,#dccda3);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .addr{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:1.6rem/1.15 var(--hand);color:var(--blue)}
+.env .addr small{display:block;margin-top:.2rem;font:.66rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.env .post{right:6%;top:30%;width:3.1rem;height:3.7rem;background:#1b1b1f;color:#e6d9b6;border:3px dotted #efe3c2;box-shadow:0 0 0 1.5px #efe3c2;display:grid;place-items:center;font:700 1.15rem var(--serif);z-index:3}
+.env .fw{left:0;right:0;top:0;height:56%;z-index:4;transform-origin:50% 0;transition:transform .85s cubic-bezier(.5,0,.25,1),z-index 0s .4s;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.env .flap{position:absolute;inset:0;background:linear-gradient(#e9dcb6,#d9c99e);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .seal{left:50%;top:56%;width:4.4rem;height:4.4rem;transform:translate(-50%,-50%);z-index:5;border:0;padding:0;border-radius:52% 48% 50% 50%/50% 52% 48% 50%;background:radial-gradient(circle at 35% 30%,#c8434a,#9b2128 55%,#701419);
+  box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 -3px 5px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.25);display:grid;place-items:center;color:#f6d8c9;cursor:pointer;transition:opacity .25s,transform .25s;animation:beat 2.4s ease-in-out infinite}
+.env .seal::before{content:"";position:absolute;inset:.45rem;border-radius:inherit;border:1.5px solid rgba(60,0,5,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.env .seal svg{width:1.7rem;height:1.7rem;filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}
+@keyframes beat{0%,100%{box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 -3px 5px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.25),0 0 0 0 rgba(200,67,74,.55)}60%{box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 -3px 5px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.25),0 0 0 16px rgba(200,67,74,0)}}
+.env.open .fw{transform:rotateX(165deg);z-index:0}
+.env.open .peek{transform:translateY(-58%)}
+.env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}
+.cap{margin:1.8rem 0 0;text-align:center;color:var(--mist);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+
+/* лист */
+.letter{--tilt:.5deg;padding:1.5rem 1.4rem 1.7rem;background:var(--grain),radial-gradient(120% 90% at 30% 0,#f5ecd0,#ecdfba 70%,#dfd0a8)}
+.lh{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:1.2rem}
+.hand{font:1.55rem/1.6 var(--hand);color:var(--blue);margin:0}
+.hand .w{display:inline-block;animation:ink .7s var(--d) both}
+.hand .w:first-child{font-size:1.3em}
+@keyframes ink{from{opacity:0;filter:blur(3px);transform:translateY(3px)}}
+.acts{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6rem;animation:fade .6s var(--t,0s) both}
+@keyframes fade{from{opacity:0}}
+
+@media(max-width:380px){.form dt{flex-basis:9.6rem}}
+@media(prefers-reduced-motion:reduce){
+  .sheet,.hand .w,.acts,.stamp,.env .seal{animation:none}
+  .opt.on .box path{animation:none;stroke-dashoffset:0}
+  .env *{transition:none!important}
+}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main id="app"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+const Q=[
+["Ідеальний вечір?",["Загадка чи детектив","Чай і теплі розмови","Вишукана вечеря","Несподівана авантюра"]],
+["Що ви першим помічаєте в людині?",["Дрібні деталі","Доброту","Харизму","Слабкі місця"]],
+["Вам нудно. Що робите?",["Шукаю головоломку","Пишу близькій людині","Шукаю пригод","Влаштовую хаос"]],
+["Ваша суперсила?",["Розум","Вірність","Чарівність","Непередбачуваність"]],
+["Як ви ставитеся до стосунків на відстані?",["Відстань лише цифри, якщо людина та","Складно, але я б спробувала","Мені важко таке уявити","Ні, це не для мене"],true],
+["Який подарунок вас зворушить?",["Книга з таємницею","Лист від руки","Щось витончене","Те, чого ніхто не чекав"]],
+["Оберіть місце в Лондоні",["Бейкер-стріт, 221Б","Затишна кав'ярня","Опера","Дах Бартса вночі"]],
+["Як ви поводитеся на вечірці?",["Спостерігаю з кутка","Опікуюсь тими, хто сам","Приковую всі погляди","Керую настроєм вечора"]],
+["Ваш девіз?",["Факти понад усе","Своїх не кидають","Завжди на крок попереду","Життя без гри нудне"]]];
+const R=[
+["Шерлок Голмс","Ви бачите те, що інші проґавлять. Нудьга ваш головний ворог, а гострий розум ваша зброя."],
+["Доктор Ватсон","Ви тепла й надійна. Поруч із вами навіть найдивніші люди почуваються вдома."],
+["Ірен Адлер","Ви чарівна, розумна й завжди маєте козир у рукаві. Таку жінку неможливо забути."],
+["Джим Моріарті","Ви непередбачувана й нікому не дасте занудьгувати. Лондон, бережися."]];
+const ICON=[
+'<svg viewBox="0 0 64 64"><circle cx="27" cy="27" r="16"/><path d="M39 39l17 17"/><path d="M19 24a9 9 0 0 1 8-7"/></svg>',
+'<svg viewBox="0 0 64 64"><circle cx="32" cy="37" r="19"/><path d="M27 12h10v6H27z"/><path d="M32 37V26M32 37l8 5"/></svg>',
+'<svg viewBox="0 0 64 64"><g transform="rotate(12 32 32)"><rect x="14" y="8" width="36" height="48" rx="3"/><path d="M32 41c-8-5-11-9-11-12a5 5 0 0 1 11-2 5 5 0 0 1 11 2c0 3-3 7-11 12z"/></g></svg>',
+'<svg viewBox="0 0 64 64"><path d="M9 47L13 20l13 13 6-19 6 19 13-13 4 27z"/><path d="M9 54h46"/></svg>'];
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+const TXT="Мадам, чи станете Ви моєю Пані (себто дівчиною)? Не можу обіцяти золотих гір та подарунків фізичних, лише відданість, власне серце (яке Ви вже вкрали, але байдуже) та душу.";
+const NO="Мадам, я б хотів запропонувати Вам зустрічатися, але скажу лише, що Ви найпрекрасніша дама в світі.";
+const KEY=["А","Б","В","Г"];
+
+const $=s=>document.querySelector(s);
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const app=$("#app");
+let i,score,open,locked;
+
+/* ---------- сцени ---------- */
+function show(h){app.innerHTML=h;scrollTo(0,0);const t=app.querySelector("[tabindex]");if(t)t.focus({preventScroll:true})}
+function words(t){return t.split(" ").map((w,k)=>'<span class="w" style="--d:'+(.2+k*.07).toFixed(2)+'s">'+w+'</span>').join(" ")}
+function again(){app.insertAdjacentHTML("beforeend",'<button class="ghost" id="again">Пройти ще раз</button>');$("#again").onclick=start}
+
+function start(){i=0;score=[0,0,0,0];open=false;locked=false;
+show(`<article class="sheet tilta">
+<div class="hd"><b>Справа № 221Б</b><span>Конфіденційно</span></div>
+<h1 tabindex="-1">Хто ви<br><em>з Шерлока?</em></h1>
+<p class="lead">Дев'ять запитань. Відповідайте чесно: дедукція все одно все побачить.</p>
+<dl class="form">
+<div><dt>Детектив-консультант</dt><dd>Shadow</dd></div>
+<div><dt>Свідок</dt><dd>Ви</dd></div>
+<div><dt>Тривалість</dt><dd>дві хвилини</dd></div>
+</dl>
+<button class="btn" id="go">Розпочати розслідування</button>
+</article>`);
+$("#go").onclick=ask}
+
+function ask(){const [q,a]=Q[i];
+show(`<article class="sheet ${i%2?"tiltb":"tilta"}">
+<div class="hd"><b>Доказ № ${i+1}</b><span>Справа № 221Б</span></div>
+<h2 tabindex="-1">${q}</h2>
+<ul class="opts">${a.map((t,n)=>`<li><button class="opt"><span class="k">${KEY[n]}.</span><span class="t">${t}</span><span class="box"><svg viewBox="0 0 24 24"><path d="M3 13l6 7L21 2"/></svg></span></button></li>`).join("")}</ul>
+<div class="prog">${Q.map((_,n)=>'<i class="'+(n<i?"d":"")+'"></i>').join("")}<span>${i+1}/${Q.length}</span></div>
+</article>`);
+app.querySelectorAll(".opt").forEach((b,n)=>b.onclick=()=>pick(n,b))}
+
+function pick(n,b){if(locked)return;locked=true;b.classList.add("on");
+if(Q[i][2])open=n<2;else score[n]++;
+setTimeout(()=>{locked=false;++i<Q.length?ask():result()},REDUCED?60:560)}
+
+function result(){const best=Math.max(...score),k=score.indexOf(best),r=R[k];
+show(`<article class="sheet dossier tilta">
+<div class="hd"><b>Висновок</b><span>Справа № 221Б</span></div>
+<div class="who"><div class="ico">${ICON[k]}</div><div><p class="lbl">Особу встановлено</p><h1 tabindex="-1">${r[0]}</h1></div></div>
+<p class="txt">${r[1]}</p>
+<div class="foot"><p class="match">Збіг ознак: <b>${best}</b> з ${Q.length-1}</p><div class="stamp" aria-hidden="true">Встановлено</div></div>
+<p class="note">До справи прикладено запечатаний конверт.</p>
+<button class="btn" id="go">Відкрити конверт</button>
+</article>`);
+$("#go").onclick=envelope}
+
+function envelope(){
+show(`<section class="desk">
+<div class="env" id="env">
+<div class="back"></div>
+<div class="peek"></div>
+<div class="front"><div class="addr">Для Мадам<small>особисто в руки</small></div></div>
+<div class="post" aria-hidden="true">1d</div>
+<div class="fw"><div class="flap"></div></div>
+<button class="seal" aria-label="Зламати печатку і відкрити конверт">${HEART}</button>
+</div>
+<p class="cap">Торкніться печатки</p>
+</section>`);
+$(".seal").onclick=openEnv}
+
+function openEnv(){$(".seal").disabled=true;$("#env").classList.add("open");
+setTimeout(letter,REDUCED?150:1700)}
+
+function letter(){const t=open?TXT:NO,n=t.split(" ").length,end=(.2+n*.07+.5).toFixed(2);
+show(`<article class="sheet letter">
+<div class="lh">Бейкер-стріт, 221Б · Лондон</div>
+<p class="hand" tabindex="-1">${words(t)}</p>
+${open?`<div class="acts" style="--t:${end}s"><button class="btn" id="yes">Так</button><button class="btn line" id="think">Мені треба подумати</button></div>`:""}
+</article>`);
+if(open){$("#yes").onclick=()=>reply(true);$("#think").onclick=()=>reply(false)}else again()}
+
+function reply(yes){
+show(`<article class="sheet letter">
+<div class="lh">Бейкер-стріт, 221Б · Лондон</div>
+<p class="hand" tabindex="-1">${words(yes?"Мадам, Ви щойно зробили мене найщасливішим. Напишіть мені, щоб я теж дізнався.":"Звісно, Мадам. Думайте стільки, скільки потрібно.")}</p>
+</article>`);
+if(yes)burst();again()}
+
+/* ---------- фон: нічний Лондон, дощ, серця ---------- */
+let W,H,dpr,drops=[];
+function fit(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);return g}
+function prng(s){return()=>(s=s*16807%2147483647)/2147483647}
+function mist(g,a,h){const m=g.createLinearGradient(0,H-h,0,H);m.addColorStop(0,"rgba(92,122,132,0)");m.addColorStop(1,"rgba(92,122,132,"+a+")");g.fillStyle=m;g.fillRect(0,H-h,W,h)}
+function row(g,col,lo,hi,wmin,wmax,lit,seed){const r=prng(seed);let x=-12;
+while(x<W){const w=wmin+r()*(wmax-wmin),h=lo+r()*(hi-lo),top=H-h;
+g.fillStyle=col;g.fillRect(x,top,w,h+2);
+const t=r();
+if(t<.28){g.beginPath();g.moveTo(x-1,top);g.lineTo(x+w/2,top-w*.24);g.lineTo(x+w+1,top);g.fill()}
+else if(t<.55){for(let k=0;k<2;k++)g.fillRect(x+w*(.18+.42*k),top-9-r()*8,4,12)}
+if(lit){g.save();g.shadowColor="rgba(233,164,73,.9)";g.shadowBlur=5;
+for(let wy=top+9;wy<H-10;wy+=11)for(let wx=x+6;wx<x+w-7;wx+=9)if(r()<lit){g.fillStyle="rgba(233,164,73,"+(.5+r()*.45).toFixed(2)+")";g.fillRect(wx,wy,3,5)}
+g.restore()}
+x+=w+(r()<.35?3:0)}}
+function dome(g,x,s,sh,col){const base=H-sh*.45;g.fillStyle=col;
+g.fillRect(x-s*1.7,base,s*3.4,sh*.45);g.fillRect(x-s*1.2,base-s*1.4,s*2.4,s*1.45);
+g.beginPath();g.arc(x,base-s*1.4,s,Math.PI,0);g.fill();
+g.fillRect(x-s*.14,base-s*2.8,s*.28,s*.5);g.fillRect(x-1,base-s*3.3,2,s*.55)}
+function tower(g,x,sh,col){const w=Math.max(26,sh*.1),base=H-sh*.3,top=H-sh*1.12;g.fillStyle=col;
+g.fillRect(x,top,w,base-top+4);g.fillRect(x-3,top-18,w+6,20);
+g.beginPath();g.moveTo(x-3,top-18);g.lineTo(x+w/2,top-18-w*1.5);g.lineTo(x+w+3,top-18);g.fill();
+g.fillRect(x+w/2-1,top-30-w*1.5,2,14);
+const cx=x+w/2,cy=top+w*.7,rr=w*.3,gl=g.createRadialGradient(cx,cy,0,cx,cy,rr*3);
+gl.addColorStop(0,"rgba(255,208,130,.35)");gl.addColorStop(1,"rgba(255,208,130,0)");
+g.fillStyle=gl;g.fillRect(cx-rr*3,cy-rr*3,rr*6,rr*6);
+g.fillStyle="rgba(255,214,140,.95)";g.beginPath();g.arc(cx,cy,rr,0,6.3);g.fill();
+g.fillStyle=col;g.fillRect(cx-.5,cy-rr*.8,1,rr*.8);g.fillRect(cx,cy-.5,rr*.55,1)}
+function skyline(){const g=fit($("#sky")),sh=Math.min(H*.36,320);
+let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#04080b");gr.addColorStop(.55,"#0d1a20");gr.addColorStop(1,"#21363e");
+g.fillStyle=gr;g.fillRect(0,0,W,H);
+const mx=W*.8,my=Math.min(H*.14,130),mr=Math.max(12,Math.min(W,900)*.022),mg=g.createRadialGradient(mx,my,0,mx,my,mr*9);
+mg.addColorStop(0,"rgba(196,214,224,.26)");mg.addColorStop(1,"rgba(196,214,224,0)");
+g.fillStyle=mg;g.fillRect(0,0,W,H);
+g.fillStyle="rgba(222,232,238,.9)";g.beginPath();g.arc(mx,my,mr,0,6.3);g.fill();
+row(g,"#14252d",sh*.45,sh*.8,28,60,0,7);
+dome(g,W*.68,sh*.11,sh,"#14252d");
+mist(g,.25,sh*1.1);
+row(g,"#0e1a20",sh*.3,sh*.6,22,50,.035,11);
+tower(g,W*.12,sh,"#0e1a20");
+mist(g,.2,sh*.8);
+row(g,"#070e12",sh*.12,sh*.38,30,70,.06,23);
+const f=g.createRadialGradient(W/2,H,0,W/2,H,W*.6);f.addColorStop(0,"rgba(233,164,73,.1)");f.addColorStop(1,"rgba(233,164,73,0)");
+g.fillStyle=f;g.fillRect(0,H*.6,W,H*.4)}
+
+function seedRain(){const n=Math.round(W*H/9000);
+drops=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,l:10+Math.random()*16,v:12+Math.random()*10,a:.08+Math.random()*.16}))}
+function rainTick(once){const g=$("#rain").getContext("2d");g.clearRect(0,0,W,H);g.lineWidth=1;
+for(const d of drops){g.strokeStyle="rgba(170,200,215,"+d.a.toFixed(2)+")";g.beginPath();g.moveTo(d.x,d.y);g.lineTo(d.x-d.l*.18,d.y+d.l);g.stroke();
+if(!once){d.y+=d.v;d.x-=d.v*.18;if(d.y>H){d.y=-20;d.x=Math.random()*(W+40)}}}
+if(!once)requestAnimationFrame(rainTick)}
+let rainOn=false;
+function layout(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;skyline();fit($("#rain"));fit($("#fx"));seedRain();
+if(REDUCED)rainTick(true);else if(!rainOn){rainOn=true;rainTick()}}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
+
+const hearts=[];let fxOn=false;
+function fxTick(){const g=$("#fx").getContext("2d");g.clearRect(0,0,W,H);
+for(let k=hearts.length-1;k>=0;k--){const h=hearts[k];g.globalAlpha=Math.max(h.a,0);g.fillStyle=h.c;g.font=h.s+"px serif";g.fillText("♥",h.x,h.y);h.y-=h.v;h.x+=h.dx;h.a-=.005;if(h.a<=0)hearts.splice(k,1)}
+g.globalAlpha=1;
+if(hearts.length)requestAnimationFrame(fxTick);else{fxOn=false;g.clearRect(0,0,W,H)}}
+function burst(){if(REDUCED)return;
+for(let k=0;k<26;k++)hearts.push({x:W*(.1+Math.random()*.8),y:H+10+Math.random()*120,v:1.2+Math.random()*2,s:12+Math.random()*20,a:1,dx:(Math.random()-.5)*.6,c:Math.random()<.6?"#c8434a":"#e9a449"});
+if(!fxOn){fxOn=true;fxTick()}}
+
+layout();
+start();
+</script>
+</body></html>
